@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오늘의 미션</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#bfe9ff">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="오늘의 미션">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+:root{--ink:#2b2350;--sky:#bfe9ff;--sun:#ffd84d;--pink:#ff8fb1;--mint:#7fe3b5;--lav:#cdb8ff;--orange:#ffab5e;--paper:#fffaf0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.45 "Jua","Malgun Gothic",system-ui,sans-serif;
+  background:radial-gradient(circle at 12% 14%,#fff 0 40px,transparent 41px),radial-gradient(circle at 18% 12%,#fff 0 30px,transparent 31px),
+  radial-gradient(circle at 86% 24%,#fff 0 36px,transparent 37px),radial-gradient(circle at 92% 22%,#fff 0 26px,transparent 27px),
+  radial-gradient(var(--ink) 1.5px,transparent 1.6px) 0 0/26px 26px,var(--sky);background-attachment:fixed}
+button,input{font:inherit;color:var(--ink)}
+button{cursor:pointer;background:var(--sun);border:3px solid var(--ink);border-radius:14px;padding:4px 14px;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+button:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+button.white{background:#fff}button.pink{background:var(--pink)}button.sm{font-size:14px;padding:2px 10px;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
+main{max-width:720px;margin:0 auto;padding:16px 12px 50px}
+.card{background:var(--paper);border:4px solid var(--ink);border-radius:24px;box-shadow:7px 7px 0 var(--ink);padding:14px 16px;margin-bottom:20px}
+
+/* 상단 */
+.title{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
+.title input{font-size:30px;text-align:center;background:transparent;border:0;border-bottom:4px dashed var(--ink);width:min(100%,360px);outline:none;padding:0}
+.title input:focus{background:#fff6c4;border-radius:10px}
+.mascot{font-size:44px;animation:wig 2.4s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.coins{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-top:12px}
+.coin-box{border:3px solid var(--ink);border-radius:18px;padding:6px 10px;text-align:center;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.coin-box.big{background:var(--sun)}.coin-box small{display:block;font-size:13px}
+.coin-box b{font-size:30px;font-weight:400}.coin-box.big b{font-size:42px}
+.coin-box.mo{background:#e4d6ff}.coin-box.wk{background:#c8f5de}
+.coin{display:inline-block;width:.85em;height:.85em;border-radius:50%;background:#ffc400;border:.08em solid var(--ink);vertical-align:-.08em;position:relative}
+.coin::after{content:"★";position:absolute;inset:0;font-size:.5em;line-height:.85em;text-align:center;color:var(--ink)}
+
+/* 날짜 */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.nav .d{font-size:21px;text-align:center;flex:1}
+.nav .today{display:inline-block;background:var(--pink);border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-size:13px;margin-left:6px}
+.prog{height:26px;border:3px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden;position:relative;margin:4px 0 14px}
+.prog i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--mint) 0 12px,#9cf0c8 12px 24px);transition:width .4s}
+.prog span{position:absolute;inset:0;text-align:center;font-size:14px;line-height:20px}
+
+/* 미션 */
+.m{display:flex;align-items:center;gap:8px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:6px 8px;margin-bottom:10px;box-shadow:3px 3px 0 var(--ink);transition:background .2s}
+.m.done{background:#e8ffe9}
+.m.done input.txt{text-decoration:line-through;text-decoration-thickness:3px;color:#6c8a70}
+.chk{flex:none;width:46px;height:46px;border-radius:50%;padding:0;background:#fff;font-size:26px;line-height:1;box-shadow:2px 2px 0 var(--ink)}
+.m.done .chk{background:var(--mint)}
+.emo{flex:none;font-size:26px;background:transparent;border:0;box-shadow:none;padding:0 2px}
+.emo:hover,.emo:active{box-shadow:none;transform:scale(1.2) rotate(8deg)}
+input.txt{flex:1;min-width:0;font-size:19px;border:0;background:transparent;outline:none;padding:6px 4px;border-radius:10px}
+input.txt:focus{background:#fff6c4}
+.rep{flex:none;font-size:18px;background:#fff;border-width:2px;padding:1px 7px;box-shadow:2px 2px 0 var(--ink);opacity:.45}
+.rep.on{opacity:1;background:var(--lav)}
+.del{flex:none;background:var(--pink);border-width:2px;padding:1px 9px;box-shadow:2px 2px 0 var(--ink)}
+.add{display:flex;gap:8px;margin-top:6px}
+.add input{flex:1;min-width:0;font-size:18px;border:3px dashed var(--ink);border-radius:16px;padding:8px 12px;background:#fff}
+.empty{text-align:center;padding:18px;border:3px dashed var(--ink);border-radius:16px;background:#fff;margin-bottom:10px}
+.bonus{text-align:center;font-size:20px;background:var(--sun);border:3px solid var(--ink);border-radius:16px;padding:6px;margin-top:12px;animation:pop 1s ease-in-out infinite alternate}
+@keyframes pop{to{transform:scale(1.04) rotate(-1deg)}}
+
+/* 통계 */
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button.on{background:var(--pink)}
+.bar{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.bar .l{flex:none;width:96px;font-size:14px}
+.bar .t{flex:1;height:22px;background:#fff;border:3px solid var(--ink);border-radius:999px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--orange);min-width:0}
+.bar .v{flex:none;width:56px;text-align:right}
+.bar.cur .l{color:#d6336c}
+.foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.hint{font-size:13px;color:#5b5486;text-align:center;margin:10px 0 0}
+
+/* 효과 */
+.fly{position:fixed;pointer-events:none;font-size:28px;z-index:20;animation:fly 1s ease-out forwards}
+@keyframes fly{to{transform:translateY(-90px) scale(1.4);opacity:0}}
+.conf{position:fixed;top:-40px;pointer-events:none;z-index:30;font-size:28px;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:10px 22px;border-radius:999px;border:3px solid #fff;font-size:20px;transition:transform .35s;z-index:40}
+#toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <div class="title"><span class="mascot">🦄</span><input id="name" maxlength="14" placeholder="이름을 써봐요" aria-label="이름"><span class="mascot">🌈</span></div>
+    <div class="coins">
+      <div class="coin-box big"><small>내 코인 (전체)</small><b id="cTotal">0</b> <span class="coin"></span></div>
+      <div class="coin-box mo"><small>이번 달</small><b id="cMonth">0</b></div>
+      <div class="coin-box wk"><small>이번 주</small><b id="cWeek">0</b></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="nav">
+      <button id="prev" class="white" aria-label="전날">◀</button>
+      <div class="d"><span id="dLabel"></span><span id="todayTag" class="today">오늘</span></div>
+      <button id="next" class="white" aria-label="다음날">▶</button>
+    </div>
+    <div class="prog"><i id="progBar" style="width:0"></i><span id="progTxt"></span></div>
+    <div id="list"></div>
+    <div id="bonus"></div>
+    <div class="add"><input id="newText" maxlength="40" placeholder="새 미션을 적고 Enter ✏️"><button id="addBtn">추가</button></div>
+    <p class="hint">🔁 를 켜 두면 내일도 자동으로 나와요 · 미션 1개 완료 +1 코인 · 전부 완료하면 보너스 +2 코인!</p>
+    <div style="text-align:center;margin-top:10px"><button id="goToday" class="white sm">오늘로 가기</button></div>
+  </div>
+
+  <div class="card">
+    <div class="tabs"><button id="tabW" class="on">주별 코인</button><button id="tabM">월별 코인</button></div>
+    <div id="stats"></div>
+  </div>
+
+  <div class="card foot">
+    <button id="export" class="white sm">💾 백업 저장</button>
+    <button id="import" class="white sm">📂 백업 불러오기</button>
+    <button id="reset" class="pink sm">🪙 코인 리셋</button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+  </div>
+</main>
+<div id="toast"></div>
+
+<script>
+const KEY = 'daily-todo-v1';
+const EMOJI = ['⭐','📚','✏️','🧹','🦷','🛏️','🍎','🏃','🎹','🎨','🐶','💧','🧸','🌙'];
+const $ = s => document.querySelector(s);
+const ymd = d => d.toLocaleDateString('sv');
+const todayStr = () => ymd(new Date());
+const parse = s => new Date(s + 'T00:00:00');
+const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return ymd(d); };
+const weekStart = s => { const d = parse(s); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return ymd(d); };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const DOW = ['일', '월', '화', '수', '목', '금', '토'];
+
+let data = (() => { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.days) return d; } catch {} return { name: '', days: {} }; })();
+let cur = todayStr();
+let statMode = 'week';
+const save = () => localStorage.setItem(KEY, JSON.stringify(data));
+
+/* ---------- 데이터 ---------- */
+function ensureDay(date) {
+  if (data.days[date]) return data.days[date];
+  let missions = [];
+  if (date === todayStr()) {
+    const prev = Object.keys(data.days).filter(k => k < date).sort().pop();
+    if (prev) missions = data.days[prev].missions.filter(m => m.repeat).map(m => ({ ...m, id: uid(), done: false }));
+  }
+  return data.days[date] = { missions, base: 0 };
+}
+const rawCoins = d => {
+  const n = d.missions.length, done = d.missions.filter(m => m.done).length;
+  return done + (n > 0 && done === n ? 2 : 0);
+};
+const dayCoins = d => Math.max(0, rawCoins(d) - (d.base || 0));
+function sums() {
+  let total = 0; const wk = {}, mo = {};
+  for (const [k, d] of Object.entries(data.days)) {
+    const c = dayCoins(d); total += c;
+    wk[weekStart(k)] = (wk[weekStart(k)] || 0) + c;
+    mo[k.slice(0, 7)] = (mo[k.slice(0, 7)] || 0) + c;
+  }
+  return { total, wk, mo };
+}
+
+/* ---------- 효과 ---------- */
+let actx;
+function beep(freqs) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    freqs.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * 0.11;
+      o.type = 'square'; o.frequency.value = f; g.gain.setValueAtTime(0.06, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.2);
+    });
+  } catch {}
+}
+function fly(el, txt) {
+  const r = el.getBoundingClientRect(), s = document.createElement('span');
+  s.className = 'fly'; s.textContent = txt; s.style.left = r.left + 'px'; s.style.top = r.top + 'px';
+  document.body.appendChild(s); setTimeout(() => s.remove(), 1000);
+}
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2400);
+}
+function confetti() {
+  const set = ['🎉', '⭐', '🪙', '🎈', '🌈', '💖'];
+  for (let i = 0; i < 28; i++) {
+    const s = document.createElement('span');
+    s.className = 'conf'; s.textContent = set[i % set.length];
+    s.style.left = Math.random() * 100 + 'vw'; s.style.animationDelay = Math.random() * 0.8 + 's';
+    document.body.appendChild(s); setTimeout(() => s.remove(), 3600);
+  }
+}
+
+/* ---------- 표시 ---------- */
+function render() {
+  const d = data.days[cur] || { missions: [] };
+  const n = d.missions.length, done = d.missions.filter(m => m.done).length, all = n > 0 && done === n;
+  const dt = parse(cur);
+  $('#dLabel').textContent = `${dt.getMonth() + 1}월 ${dt.getDate()}일 (${DOW[dt.getDay()]})`;
+  $('#todayTag').style.display = cur === todayStr() ? '' : 'none';
+  $('#next').style.visibility = cur >= todayStr() ? 'hidden' : '';
+  $('#goToday').style.display = cur === todayStr() ? 'none' : '';
+  $('#progBar').style.width = n ? done / n * 100 + '%' : '0';
+  $('#progTxt').textContent = n ? `${done} / ${n} 완료` : '미션을 추가해 봐요';
+  $('#list').innerHTML = n ? d.missions.map(m => `<div class="m ${m.done ? 'done' : ''}" data-id="${m.id}">
+      <button class="chk" data-a="chk" aria-label="완료">${m.done ? '✔️' : ''}</button>
+      <button class="emo" data-a="emo" aria-label="아이콘 바꾸기">${m.emoji || '⭐'}</button>
+      <input class="txt" data-a="txt" value="${esc(m.text)}" maxlength="40" aria-label="미션 내용">
+      <button class="rep ${m.repeat ? 'on' : ''}" data-a="rep" title="매일 반복">🔁</button>
+      <button class="del" data-a="del" aria-label="삭제">✕</button></div>`).join('')
+    : '<div class="empty">🌱 아직 미션이 없어요!<br>아래에 오늘 할 일을 적어 보세요.</div>';
+  $('#bonus').innerHTML = all ? '<div class="bonus">🎉 전부 해냈어요! 보너스 +2 🪙🪙</div>' : '';
+  renderCoins();
+}
+function renderCoins() {
+  const s = sums(), t = todayStr();
+  $('#cTotal').textContent = s.total;
+  $('#cMonth').textContent = s.mo[t.slice(0, 7)] || 0;
+  $('#cWeek').textContent = s.wk[weekStart(t)] || 0;
+  renderStats(s);
+}
+function renderStats(s) {
+  $('#tabW').classList.toggle('on', statMode === 'week'); $('#tabM').classList.toggle('on', statMode === 'month');
+  const rows = [], t = new Date(todayStr() + 'T00:00:00');
+  if (statMode === 'week') {
+    let w = weekStart(todayStr());
+    for (let i = 0; i < 8; i++, w = addDays(w, -7)) {
+      const e = addDays(w, 6), a = parse(w), b = parse(e);
+      rows.push({ l: `${a.getMonth() + 1}/${a.getDate()}~${b.getMonth() + 1}/${b.getDate()}`, v: s.wk[w] || 0, cur: i === 0 });
+    }
+  } else {
+    for (let i = 0; i < 12; i++) {
+      const d = new Date(t.getFullYear(), t.getMonth() - i, 1), k = ymd(d).slice(0, 7);
+      rows.push({ l: `${d.getFullYear()}년 ${d.getMonth() + 1}월`, v: s.mo[k] || 0, cur: i === 0 });
+    }
+  }
+  const max = Math.max(1, ...rows.map(r => r.v));
+  $('#stats').innerHTML = rows.map(r => `<div class="bar ${r.cur ? 'cur' : ''}"><span class="l">${r.l}${r.cur ? ' ⭐' : ''}</span>
+    <span class="t"><i style="width:${r.v / max * 100}%"></i></span><span class="v">${r.v}<span class="coin"></span></span></div>`).join('');
+}
+
+/* ---------- 동작 ---------- */
+$('#list').addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b || b.tagName === 'INPUT') return;
+  const row = b.closest('.m'), d = ensureDay(cur), m = d.missions.find(x => x.id === row.dataset.id), a = b.dataset.a;
+  if (a === 'chk') {
+    const wasAll = d.missions.every(x => x.done);
+    m.done = !m.done;
+    save();
+    const allNow = d.missions.every(x => x.done);
+    if (m.done) {
+      fly(b, '+1 🪙'); beep([660, 880]);
+      if (allNow && !wasAll) { setTimeout(() => { beep([523, 659, 784, 1046]); confetti(); toast('🎉 모두 완료! 보너스 +2 코인!'); }, 350); }
+    }
+  } else if (a === 'emo') { m.emoji = EMOJI[(EMOJI.indexOf(m.emoji || '⭐') + 1) % EMOJI.length]; save(); }
+  else if (a === 'rep') { m.repeat = !m.repeat; save(); toast(m.repeat ? '🔁 내일도 나와요' : '오늘만 하기'); }
+  else if (a === 'del') { if (!confirm('이 미션을 지울까요?')) return; d.missions = d.missions.filter(x => x !== m); save(); }
+  render();
+});
+$('#list').addEventListener('change', e => {
+  if (e.target.dataset.a !== 'txt') return;
+  const d = ensureDay(cur), m = d.missions.find(x => x.id === e.target.closest('.m').dataset.id);
+  m.text = e.target.value.trim() || m.text; save(); render();
+});
+function addMission() {
+  const t = $('#newText').value.trim(); if (!t) return;
+  const d = ensureDay(cur);
+  d.missions.push({ id: uid(), text: t, emoji: EMOJI[d.missions.length % EMOJI.length], done: false, repeat: false });
+  $('#newText').value = ''; save(); render(); $('#newText').focus();
+}
+$('#addBtn').onclick = addMission;
+$('#newText').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) addMission(); };
+$('#name').value = data.name || '';
+$('#name').onchange = e => { data.name = e.target.value; save(); };
+$('#prev').onclick = () => { cur = addDays(cur, -1); render(); };
+$('#next').onclick = () => { if (cur < todayStr()) { cur = addDays(cur, 1); render(); } };
+$('#goToday').onclick = () => { cur = todayStr(); render(); };
+$('#tabW').onclick = () => { statMode = 'week'; renderCoins(); };
+$('#tabM').onclick = () => { statMode = 'month'; renderCoins(); };
+
+$('#reset').onclick = () => {
+  if (!confirm('코인을 0으로 되돌릴까요?\n(지난 미션 기록은 그대로 남아요)')) return;
+  if (!confirm('정말 리셋할까요? 되돌릴 수 없어요!')) return;
+  for (const d of Object.values(data.days)) d.base = rawCoins(d);
+  save(); render(); toast('코인이 0으로 리셋됐어요');
+};
+$('#export').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
+  a.download = `daily-todo-backup-${todayStr()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast('💾 백업 파일을 저장했어요');
+};
+$('#import').onclick = () => $('#file').click();
+$('#file').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    if (!d || typeof d.days !== 'object') throw 0;
+    if (!confirm('지금 데이터를 백업 파일 내용으로 바꿀까요?')) return;
+    data = { name: d.name || '', days: d.days }; save();
+    $('#name').value = data.name; cur = todayStr(); ensureDay(cur); save(); render(); toast('📂 불러왔어요!');
+  } catch { alert('올바른 백업 파일이 아니에요.'); }
+};
+
+ensureDay(todayStr()); save();
+render();
+</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>수학 6-1 분수의 나눗셈</title>
+<meta name="claude:search" content="초등 6학년 1학기 분수의 나눗셈을 혼자 예습하는 학습 프로그램. 막대 그림을 눌러 개념을 보고, 예제를 한 단계씩 풀고, 기본·응용·심화 문제를 숫자판으로 답한다. 틀린 문제는 숫자를 바꿔 다음 날 다시 나오고, 막혔을 때 문제 종류별 생각 순서와 비슷한 예제를 보고, 모르는 문제는 사진과 함께 질문함에 넣는다. 응용 문제는 식을 먼저 만들어야 답을 쓸 수 있고, 공책에 식을 쓴 비율도 기록한다. 교재 두 권의 틀린 문제 번호도 적어 둔다. 노란 바탕의 수학 학습 앱.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="수학 6-1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17152b);--ink:light-dark(#1c1a3a,#f5f2ff);--sun:light-dark(#ffcf33,#3b3370);--line:light-dark(#d9d6e6,#48437a);--soft:light-dark(#f4f2fb,#242044);--blue:light-dark(#2f5bea,#8ea8ff);--red:light-dark(#d9361f,#ff8a75);--on:light-dark(#fff,#17152b);--pale:light-dark(#cfdafc,#3a4787)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans KR","Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:Jua,"Apple SD Gothic Neo",sans-serif;font-weight:400;line-height:1.15;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{min-height:48px;border:2px solid var(--ink);background:var(--bg);border-radius:12px;padding:8px 18px;cursor:pointer;touch-action:manipulation}
+button.go{background:var(--blue);border-color:var(--blue);color:var(--on);font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.f{display:inline-grid;text-align:center;vertical-align:middle;line-height:1.15;margin:0 .15em}.f b{font-weight:inherit;padding:0 .25em}.f b:first-child{border-bottom:2px solid currentColor}
+.wrap{max-width:860px;margin:auto;padding:24px max(16px,4vw)}
+.top{background:var(--sun)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header h1{font-size:clamp(32px,6vw,50px)}header p{margin:8px 0 0}
+#nav button{border-color:transparent;background:transparent}#nav button[aria-current=page]{background:var(--ink);color:var(--bg)}
+.les{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;width:100%;text-align:left;border:0;border-bottom:2px solid var(--line);border-radius:0;padding:16px 4px;background:none}
+.les h3{font-size:22px}.dots{display:flex;gap:5px;grid-column:1/-1}.dots i{flex:1;height:8px;border-radius:4px;background:var(--line)}.dots i.on{background:var(--blue)}
+.step{display:flex;justify-content:space-between;align-items:center;width:100%;margin:0 0 10px;text-align:left;padding:14px 18px}.step.bk{background:var(--sun)}
+.q{font-size:clamp(20px,3.4vw,26px);margin:18px 0;line-height:1.9}.big{font-size:clamp(30px,6vw,44px);text-align:center}
+.ans{display:flex;gap:12px;align-items:center;justify-content:center;margin:10px 0}.ans button{width:76px;height:60px;font-size:26px;padding:0;border-style:dashed}.ans button.on{border:3px solid var(--blue);background:var(--pale)}.ans .bar{width:84px;border-top:3px solid var(--ink);margin:6px 0}
+.pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:520px;margin:14px auto}.pad button{padding:0;font-size:22px;min-height:54px}
+.say{background:var(--soft);border-radius:14px;padding:14px 18px;margin:14px 0}.say.no{box-shadow:inset 0 0 0 2px var(--red)}.say.ok{box-shadow:inset 0 0 0 2px var(--blue)}.say p{margin:4px 0}
+svg{display:block;width:100%;height:auto;max-height:340px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;align-items:end;margin:16px 0}label{display:grid;gap:4px;font-weight:700;font-size:15px}input,select{width:100%;min-height:48px;font-size:17px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:6px 10px}
+.log{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0}.log.done span{text-decoration:line-through;opacity:.65}small{font-size:14px}
+</style>
+<header class="top"><div class="wrap"><h1 id="ttl">분수의 나눗셈</h1><p id="sub">6-1 예습</p></div></header>
+<nav class="wrap row" id="nav" style="padding-block:12px 0" aria-label="메뉴"></nav>
+<main class="wrap" id="app" aria-live="polite"></main>
+<script>
+{
+const $=s=>document.querySelector(s),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
+const g=(a,b)=>b?g(b,a%b):a,red=([a,b])=>{const k=g(a,b);return[a/k,b/k]};
+const fr=(a,b)=>b===1?`${a}`:`<span class="f"><b>${a}</b><b>${b}</b></span>`;
+const mix=x=>{const[a,b]=red(x),w=Math.floor(a/b);return b===1?`${a}`:w?`${w}${fr(a%b,b)}`:fr(a,b)};
+const mul=(x,k)=>[x[0]*k,x[1]],dv=(x,k)=>[x[0],x[1]*k],add=(x,y)=>[x[0]*y[1]+y[0]*x[1],x[1]*y[1]],same=(x,y)=>x[0]*y[1]===y[0]*x[1];
+const eul=n=>'013678'.includes(String(n).slice(-1))?'을':'를';
+const bt=n=>'013678'.includes(String(n).slice(-1)),nun=n=>bt(n)?'은':'는',ye=n=>bt(n)?'이에요':'예요',last=x=>{const[a,b]=red(x);return b===1?a:a%b};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+
+const L=[
+ {t:'자연수 ÷ 자연수 (1)',d:'몫이 1보다 작을 때',rule:(x,n)=>`■ ÷ ● 의 몫은 ${fr('■','●')} 예요. 나누어지는 수가 분자, 나누는 수가 분모예요.`},
+ {t:'자연수 ÷ 자연수 (2)',d:'몫이 1보다 클 때',rule:()=>`똑같이 ${fr('■','●')} 예요. 가분수가 나오면 대분수로 바꿀 수 있어요.`},
+ {t:'분수 ÷ 자연수',d:'분자를 나누기',rule:()=>'분자가 나누는 수의 배수이면 분자만 나눠요. 배수가 아니면 크기가 같은 분수로 바꿔서 분자를 배수로 만들어요.'},
+ {t:'분수의 곱셈으로 바꾸기',d:`÷ ● 를 × ${fr(1,'●')} 로`,rule:()=>`÷ ● 는 × ${fr(1,'●')} 과 같아요. 그래서 분모에 ● 를 곱하면 돼요.`},
+ {t:'대분수 ÷ 자연수',d:'먼저 가분수로',rule:()=>'대분수는 먼저 가분수로 바꿔요. 그다음은 분수 ÷ 자연수와 똑같아요.'}];
+const STEPS=[['see','개념 보기'],['with','같이 풀기'],['0','기본 문제 5개'],['b0','디딤돌 기본+응용 풀기'],['1','응용 문제 5개'],['b1','최상위S 풀기'],['2','심화 문제 3개']];
+const BOOK=['디딤돌 기본+응용','최상위S'],WHY=['계산 실수','개념을 몰랐음','문제를 잘못 읽음','시간이 부족함'];
+
+const HELP=[
+ ['rib','똑같이 나누는 문제','몇 명이 나누어 가져요, 몇 개에 나누어 담아요, 며칠 동안 똑같이',['전체가 얼마인지 찾아 밑줄을 그어요.','몇으로 나누는지 찾아 동그라미를 쳐요.','(전체) ÷ (나누는 수)로 식을 써요.']],
+ ['side','도형의 둘레와 한 변','정삼각형, 정사각형, 정다각형, 둘레',['변이 몇 개인지 세어요.','정다각형은 모든 변의 길이가 같아요.','(둘레) ÷ (변의 수)로 식을 써요.']],
+ ['tri','도형의 넓이와 길이','넓이가 얼마일 때 높이, 세로, 밑변을 구해요',['그 도형의 넓이 공식을 먼저 써요.','아는 수를 공식에 넣고, 모르는 것은 □로 써요.','거꾸로 계산해요. 삼각형은 넓이에 2를 먼저 곱해요.']],
+ ['inv','□를 구하는 문제','□ × 4 = ..., 어떤 수에 얼마를 곱했더니',['곱셈식을 그대로 써요.','곱셈은 나눗셈으로 거꾸로 가요.','□ = (계산 결과) ÷ (곱한 수)예요.']],
+ ['oops','잘못 계산한 문제','나누어야 할 것을 잘못하여 곱했더니',['잘못한 계산을 식으로 써요. 어떤 수는 □예요.','거꾸로 계산해서 □를 구해요.','구한 □로 바르게 다시 계산해요. 여기까지 해야 끝이에요.']],
+ ['gap','간격 문제','나무, 가로등, 깃발을 같은 간격으로',['그림을 작게 그려 간격이 몇 군데인지 세어요.','양쪽 끝에 모두 있으면 간격은 나무 수보다 1 작아요.','(전체 길이) ÷ (간격 수)로 식을 써요.']],
+ ['line','수직선 문제','수직선을 똑같이 몇 칸으로 나누었을 때',['양쪽 끝 수의 차를 구해요.','차를 칸 수로 나누어 한 칸의 크기를 구해요.','시작하는 수에 한 칸의 크기를 간 만큼 더해요.']],
+ ['two','두 번 계산하는 문제','모두 모아서, 남은 것을, 사용하고 나서',['구해야 하는 것이 무엇인지 먼저 써요.','그것을 구하려면 어떤 수를 먼저 알아야 하는지 써요.','먼저 구한 수로 두 번째 계산을 해요.']],
+ ['card','수 카드 문제','몫이 가장 작은, 몫이 가장 큰 나눗셈',['÷ ● 는 분모에 ● 를 곱하는 것과 같아요.','몫이 가장 작으려면 분자에 가장 작은 수를 놓아요.','몫이 가장 크려면 분자에 가장 큰 수를 놓아요.']]];
+const WHERE=['문제가 무슨 말인지 모르겠어요','식을 못 세우겠어요','계산이 안 돼요','답이 정답지와 달라요'];
+
+let S={done:{},wrong:[],log:[],ask:[],eq:{},bk:[],draft:{}};
+try{const s=JSON.parse(localStorage.getItem('math61')||'null');if(s)S={...S,...s}}catch(e){}
+const save=()=>{try{localStorage.setItem('math61',JSON.stringify(S));return 1}catch(e){return 0}};
+
+/* 나누어지는 수와 나누는 수 */
+function nums(l){
+ for(;;){
+  if(l===0){const n=R(3,9);return{x:[R(1,n-1),1],n}}
+  if(l===1){const n=R(2,7),a=R(n+1,n*3);if(a%n)return{x:[a,1],n}}
+  if(l===2){const n=R(2,5);if(Math.random()<.6){const a=n*R(1,3);return{x:[a,a+R(1,5)],n}}const b=R(3,9),a=R(1,b-1);if(g(a,b)===1&&a%n)return{x:[a,b],n}}
+  if(l===3){const b=R(3,9),a=R(1,2*b-1),n=R(2,6);if(g(a,b)===1&&a%n)return{x:[a,b],n}}
+  if(l===4){const b=R(2,7),c=R(1,b-1),w=R(1,3);if(g(c,b)===1)return{x:[w*b+c,b],n:R(2,6),m:1}}
+ }}
+const show=p=>p.m?mix(p.x):fr(...p.x);
+const way=p=>`${p.m?`${mix(p.x)} = ${fr(...p.x)} 이므로 `:''}${fr(...p.x)} ÷ ${p.n} = ${fr(...p.x)} × ${fr(1,p.n)} = ${fr(p.x[0],p.x[1]*p.n)}`;
+const end=a=>` → 답 <b>${mix(a)}</b>`;
+const base=p=>[p.m?'대분수를 먼저 가분수로 바꿔 보세요.':`${p.n}${eul(p.n)} 분모 쪽으로 보낸다고 생각해 보세요.`,`÷ ${p.n}${nun(p.n)} × ${fr(1,p.n)} 과 같아요.`];
+const T={
+ calc:p=>({q:`<div class="big">${show(p)} ÷ ${p.n}</div>`,a:dv(p.x,p.n),h:base(p),s:way(p)}),
+ rib:p=>({q:`리본 ${show(p)} m를 ${p.n}명이 남김없이 똑같이 나누어 가지려고 해요. 한 명이 가지는 리본은 몇 m일까요?`,a:dv(p.x,p.n),h:[`전체를 ${p.n}명으로 나누는 식을 세워요.`,`식: ${show(p)} ÷ ${p.n}`],s:way(p)}),
+ cup:p=>({q:`주스 ${show(p)} L를 컵 ${p.n}개에 똑같이 나누어 담았어요. 컵 한 개에 담긴 주스는 몇 L일까요?`,a:dv(p.x,p.n),h:['컵 한 개의 양을 묻고 있어요.',`식: ${show(p)} ÷ ${p.n}`],s:way(p)}),
+ inv:p=>({q:`□ 안에 알맞은 수를 구하세요.<div class="big">□ × ${p.n} = ${show(p)}</div>`,a:dv(p.x,p.n),h:['곱셈을 나눗셈으로 거꾸로 생각해요.',`□ = ${show(p)} ÷ ${p.n}`],s:way(p)}),
+ side:p=>{if(p.n<3)p={...p,n:p.n+2};return{q:`둘레가 ${show(p)} cm이고 변이 ${p.n}개인 정다각형이 있어요. 한 변의 길이는 몇 cm일까요?`,a:dv(p.x,p.n),h:['정다각형은 모든 변의 길이가 같아요.',`식: ${show(p)} ÷ ${p.n}`],s:way(p)}},
+ oops:p=>({q:`어떤 수를 ${p.n}${p.n%10===3||p.n%10===6?'으로':'로'} 나누어야 하는데 잘못해서 곱했더니 계산 결과가 ${show(p)} ${bt(last(p.x))||0?'이었':'였'}어요. 바르게 계산한 값은 얼마일까요?`,a:dv(p.x,p.n*p.n),h:[`먼저 어떤 수를 구해요. (어떤 수) × ${p.n} = ${show(p)}`,`어떤 수는 ${mix(dv(p.x,p.n))} ${ye(last(dv(p.x,p.n)))}. 이제 바르게 ${p.n}${eul(p.n)} 써서 나눠요.`],s:`어떤 수: ${way(p)}${g(p.x[0],p.x[1]*p.n)>1?` = ${mix(dv(p.x,p.n))}`:""}<br>바른 계산: ${mix(dv(p.x,p.n))} ÷ ${p.n}`}),
+ tri:p=>({q:`넓이가 ${show(p)} cm², 밑변의 길이가 ${p.n} cm인 삼각형이 있어요. 높이는 몇 cm일까요?`,a:dv(mul(p.x,2),p.n),h:['(삼각형의 넓이) = (밑변) × (높이) ÷ 2 예요.',`(높이) = ${show(p)} × 2 ÷ ${p.n}`],s:`${fr(...p.x)} × 2 ÷ ${p.n} = ${fr(p.x[0]*2,p.x[1]*p.n)}`}),
+ gap:p=>({q:`길이가 ${show(p)} km인 길의 한쪽에 처음부터 끝까지 같은 간격으로 나무 ${p.n+1}그루를 심었어요. 나무 사이의 간격은 몇 km일까요? (나무의 두께는 생각하지 않아요.)`,a:dv(p.x,p.n),h:['나무 수와 간격 수는 달라요. 나무 3그루면 간격은 몇 군데인지 그려 보세요.',`간격은 ${p.n+1} − 1 = ${p.n}군데예요.`],s:`간격 수 ${p.n}군데, ${way(p)}`}),
+ line:p=>{const k=p.k||=R(1,p.n-1),s=p.s||=R(1,5);return{q:`수직선에서 ${s}부터 오른쪽으로 ${show(p)} 만큼 떨어진 곳까지를 똑같이 ${p.n}칸으로 나누었어요. ${s}에서 오른쪽으로 ${k}칸 간 곳의 수는 얼마일까요?`,a:add([s,1],dv(mul(p.x,k),p.n)),h:[`작은 눈금 한 칸의 크기부터 구해요. ${show(p)} ÷ ${p.n}`,`한 칸은 ${mix(dv(p.x,p.n))} ${ye(last(dv(p.x,p.n)))}. ${k}칸을 간 뒤 ${s}${eul(s)} 더해요.`],s:`한 칸 ${mix(dv(p.x,p.n))}, ${s} + ${mix(dv(p.x,p.n))} × ${k}`}},
+ two:p=>{const y=p.y||=[R(1,3),p.x[1]===1?2:p.x[1]],u=add(p.x,y);return{q:`물이 큰 병에 ${show(p)} L, 작은 병에 ${mix(y)} L 있어요. 두 병의 물을 모두 모아 ${p.n}명이 똑같이 나누어 마시면 한 명이 마시는 물은 몇 L일까요?`,a:dv(u,p.n),h:['먼저 물이 모두 몇 L인지 더해요.',`모두 ${mix(u)} L예요. 이제 ${p.n}명으로 나눠요.`],s:`${show(p)} + ${mix(y)} = ${mix(u)}, ${mix(u)} ÷ ${p.n}`}},
+ card:p=>{const c=p.c||=(()=>{const s=new Set;while(s.size<3)s.add(R(2,9));return[...s]})(),[a,b,d]=[...c].sort((x,y)=>x-y);return{q:`수 카드 ${c.join(', ')}${eul(c[2])} □ 안에 한 번씩 모두 넣어 몫이 가장 작은 나눗셈을 만들었어요. 그 몫은 얼마일까요?<div class="big">${fr('□','□')} ÷ □</div>`,a:[a,b*d],h:['몫이 작으려면 분자는 작아야 할까요, 커야 할까요?',`÷ □ 는 분모에 곱해져요. 가장 작은 수 ${a}${eul(a)} 분자에 놓아요.`],s:`${fr(a,b)} ÷ ${d} = ${fr(a,b*d)}`}}};
+const SET=[['calc'],['rib','cup','inv','side'],['oops','tri','gap','line','two']];
+const kinds=(l,v)=>v===2&&l>1?[...SET[2],'card']:SET[v];
+const make=(l,v,k)=>{const p=nums(l);return{l,v,k,...T[k](p),e:v&&E[k]?E[k](p):null}};
+/* 식 만들기 */
+const num=(v,h)=>({v,h:h||mix(v)}),one=p=>({c:[num(p.x,show(p)),num([p.n,1])],v:[dv(p.x,p.n)],m:`${show(p)} ÷ ${p.n}`});
+const E={rib:one,cup:one,inv:one,side:p=>one(p.n<3?{...p,n:p.n+2}:p),
+ oops:p=>({...one(p),v:[dv(p.x,p.n),dv(p.x,p.n*p.n)],m:`${show(p)} ÷ ${p.n} ÷ ${p.n}`}),
+ tri:p=>({c:[num(p.x,show(p)),num([p.n,1]),num([2,1])],v:[dv(mul(p.x,2),p.n)],m:`${show(p)} × 2 ÷ ${p.n}`}),
+ gap:p=>({c:[num(p.x,show(p)),num([p.n+1,1]),num([p.n,1]),num([1,1])],v:[dv(p.x,p.n)],m:`${show(p)} ÷ (${p.n+1} − 1)`}),
+ line:p=>({c:[num(p.x,show(p)),num([p.n,1]),num([p.k,1]),num([p.s,1])],v:[dv(p.x,p.n),add([p.s,1],dv(mul(p.x,p.k),p.n))],m:`${p.s} + ${show(p)} ÷ ${p.n} × ${p.k}`}),
+ two:p=>({c:[num(p.x,show(p)),num(p.y),num([p.n,1])],v:[add(p.x,p.y),dv(add(p.x,p.y),p.n)],m:`(${show(p)} + ${mix(p.y)}) ÷ ${p.n}`})};
+function calc(t){let i=0;const atom=()=>{const x=t[i++];if(x==='('){const v=sum();if(t[i++]!==')')throw 0;return v}if(!x||!x.v)throw 0;return x.v},
+ prod=()=>{let v=atom();while(t[i]==='×'||t[i]==='÷'){const o=t[i++],w=atom();if(o==='÷'&&!w[0])throw 0;v=o==='×'?[v[0]*w[0],v[1]*w[1]]:[v[0]*w[1],v[1]*w[0]]}return v},
+ sum=()=>{let v=prod();while(t[i]==='+'||t[i]==='−'){const o=t[i++],w=prod();v=add(v,o==='+'?w:[-w[0],w[1]])}return v};
+ try{const v=sum();return i===t.length?v:null}catch(e){return null}}
+const many=(l,v)=>{const a=kinds(l,v),o=[];let last=R(0,9);for(let i=0;i<(v===2?3:5);i++)o.push(make(l,v,a[(last+i)%a.length]));return o};
+
+/* 막대 그림 */
+function draw(p,st,l){
+ const[a,b]=p.x,n=p.n,bars=Math.max(1,Math.ceil(a/b)),easy=l===2&&a%n===0,W=680,gap=16,w=Math.min(300,(W-gap*(bars-1))/bars),h=Math.min(190,w),x0=(W-(bars*w+gap*(bars-1)))/2;let s='',c=0;
+ for(let i=0;i<bars;i++){const x=x0+i*(w+gap),cw=w/b;
+  for(let j=0;j<b;j++){const on=c<a,me=easy&&st===3&&c<a/n;s+=`<rect x="${x+j*cw}" y="10" width="${cw}" height="${h}" fill="${me?'var(--red)':on?'var(--pale)':'var(--bg)'}" stroke="var(--ink)" stroke-width="2"/>`;
+   if(!easy&&st===3&&on)s+=`<rect x="${x+j*cw}" y="10" width="${cw}" height="${h/n}" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/>`;
+   if(easy&&st>1&&on&&c%(a/n)===0)s+=`<path d="M${x+j*cw} 2V${h+18}" stroke="var(--blue)" stroke-width="7"/>`;c++}
+  if(!easy&&st>1)for(let k=1;k<n;k++)s+=`<path d="M${x} ${10+h*k/n}H${x+w}" stroke="var(--blue)" stroke-width="3" stroke-dasharray="8 5"/>`}
+ return`<svg viewBox="0 0 ${W} ${h+24}" role="img" aria-label="분수를 ${n}등분한 막대 그림">${s}</svg>`}
+function talk(p,st,l){const[a,b]=p.x,easy=l===2&&a%p.n===0;
+ if(st===1)return`색칠한 부분이 ${show(p)} ${ye(p.m?a%b:a)}.${b===1?' 네모 한 개가 1이에요.':` 큰 네모 한 개가 1이고, ${b}칸으로 나뉘어 있어요.`}${p.m?` 세어 보면 ${fr(1,b)} 이 ${a}개, 그러니까 ${fr(a,b)} ${ye(a)}.`:''}`;
+ if(st===2)return easy?`색칠한 ${a}칸을 ${p.n}묶음으로 똑같이 나눠요. 파란 선이 나누는 곳이에요.`:`${p.n}명이 나누려고 네모마다 가로로 똑같이 ${p.n}줄로 나눠요. 이제 1은 작은 칸 ${b*p.n}개가 됐어요.`;
+ return easy?`한 묶음은 ${a/p.n}칸이에요. 그래서 ${show(p)} ÷ ${p.n} = ${fr(a/p.n,b)} ${ye(a/p.n)}.`:`한 명의 몫은 빨간 칸이에요. 작은 칸 ${fr(1,b*p.n)} 이 ${a}개니까 ${show(p)} ÷ ${p.n} = ${fr(a,b*p.n)}${a>b*p.n||g(a,b*p.n)>1?` = ${mix([a,b*p.n])}`:''} ${ye(last([a,b*p.n]))}.`}
+
+function guide(p,l){const[a,b]=p.x,n=p.n,o=[],k=n/g(a,n);
+ if(l===4)o.push([`${mix(p.x)}${eul(a%b)} 가분수로 바꾸면 ${fr('□',b)} 예요. □는?`,a,`${Math.floor(a/b)} × ${b} + ${a%b}${eul(a%b)} 계산해요.`]);
+ if(l===2){if(a%n)o.push([`분자 ${a}${eul(a)} ${n}의 배수로 만들려고 분모와 분자에 같은 수를 곱해요. 가장 작은 수는?`,k,`${a}에 얼마를 곱하면 ${n}의 배수가 될까요?`]);
+  o.push([`${a%n?`${fr(a,b)} = ${fr(a*k,b*k)} ${ye(a*k)}. `:''}분자 ${a*k} ÷ ${n}의 값은?`,a*k/n,'분자만 나눠요.'],[`답은 ${fr(a*k/n,'□')} 예요. □는?`,b*k,'분모는 그대로 둬요.']);return o}
+ o.push([`${fr(a,b)} ÷ ${n} = ${fr(a,b)} × ${fr(1,'□')} 이에요. □는?`,n,'나누는 수를 분모로 보내요.'],[`곱하면 ${fr(a,'□')} 예요. □는?`,b*n,`분모끼리 곱해요. ${b} × ${n}`]);
+ if(a>b*n)o.push([`${fr(a,b*n)}${eul(a)} 대분수로 바꾸면 자연수 부분은?`,Math.floor(a/(b*n)),`${a} 안에 ${b*n} 이 몇 번 들어갈까요?`]);return o}
+
+/* 화면 */
+let V={n:'home'},P=null,IN=['','',''],at=1;
+const go=v=>{V=v;P=null;render();scrollTo(0,0)};
+const due=()=>S.wrong.filter(w=>w.due<=day());
+const mark=(l,s)=>{(S.done[l]||={})[s]=day();save()};
+const cnt=l=>STEPS.filter(s=>S.done[l]?.[s[0]]).length;
+function head(t,s){$('#ttl').textContent=t;$('#sub').innerHTML=s;
+ $('#nav').innerHTML=[['home','단원'],['help','막혔어요'],['redo',`오답 다시 풀기${due().length?' '+due().length:''}`],['book','교재 오답 노트'],['eq','식 쓰기']].map(([k,x])=>`<button data-nav="${k}" ${(V.n===k||k==='home'&&!['redo','book','eq','help','solve','type','ask'].includes(V.n)||k==='help'&&['solve','type','ask'].includes(V.n))?'aria-current="page"':''}>${x}</button>`).join('')}
+const back=`<button data-les>단계 목록으로</button>`;
+
+function render(){const A=$('#app'),l=V.l;
+ if(V.n==='home'){head('분수의 나눗셈','6-1 예습 · 하루에 두세 단계씩 해요');
+  A.innerHTML=draw({x:[3,1],n:4},3,0)+`<p>네모 3개를 4명이 나누면 한 명은 빨간 칸만큼, ${fr(3,4)} 을 가져요.</p>`+L.map((x,i)=>`<button class="les" data-l="${i}"><h3>${x.t}</h3><b>${cnt(i)} / ${STEPS.length}</b><span>${x.d}</span><span class="dots">${STEPS.map(s=>`<i class="${S.done[i]?.[s[0]]?'on':''}"></i>`).join('')}</span></button>`).join('')+'<p><small>문제는 모두 새로 만든 것이고 교재 문제가 아니에요. 기록은 이 기기에만 저장돼요.</small></p>'}
+ else if(V.n==='les'){head(L[l].t,L[l].d);const nx=STEPS.find(s=>!S.done[l]?.[s[0]]);
+  A.innerHTML=STEPS.map(s=>`<button class="step ${s[0][0]==='b'?'bk':''} ${s===nx?'go':''}" data-s="${s[0]}"><span>${s[1]}</span><b>${S.done[l]?.[s[0]]?'했어요':s===nx?'여기부터':''}</b></button>`).join('')}
+ else if(V.n==='see'){head('개념 보기',L[l].t);V.p||=l===0?{x:[2,1],n:3}:l===1?{x:[5,1],n:4}:l===2?{x:[6,8],n:3}:l===3?{x:[2,3],n:4}:{x:[7,3],n:2,m:1};V.st||=1;
+  A.innerHTML=`<div class="big">${show(V.p)} ÷ ${V.p.n}</div>${draw(V.p,V.st,l)}<div class="say">${talk(V.p,V.st,l)}</div><div class="row">${V.st>1?'<button data-a="prev">이전</button>':''}${V.st<3?'<button class="go" data-a="next">다음</button>':'<button data-a="other">다른 숫자로 보기</button><button class="go" data-a="seen">알겠어요</button>'}</div>${V.st===3?`<div class="say ok"><b>꼭 기억해요</b><p>${L[l].rule()}</p></div>`:''}<p>${back}</p>`}
+ else if(V.n==='with'){head('같이 풀기',L[l].t);if(!P){const p=nums(l);P={p,g:guide(p,l),i:0,old:[]};IN=['','',''];at=0}
+  const s=P.g[P.i];A.innerHTML=`<div class="big">${show(P.p)} ÷ ${P.p.n}</div>${P.old.map(x=>`<div class="say ok">${x}</div>`).join('')}`+(s?`<p class="q">${s[0]}</p><div class="ans"><button class="on" data-i="0">${IN[0]||'&nbsp;'}</button></div>${P.m?`<div class="say no">${P.m}</div>`:''}${pad()}`:`<div class="say ok"><b>다 풀었어요.</b><p>${show(P.p)} ÷ ${P.p.n} = ${mix(dv(P.p.x,P.p.n))}</p></div><div class="row"><button data-a="again">하나 더</button><button class="go" data-les>다음 단계로</button></div>`)+`<p>${back}</p>`}
+ else if(V.n==='quiz'||V.n==='redoq')quiz(A);
+ else if(V.n==='eq')habit(A);
+ else if(['help','solve','type','ask'].includes(V.n))help(A);
+ else if(V.n==='redo'){const d=due(),o=S.wrong.length-d.length;head('오답 다시 풀기','틀린 문제가 숫자를 바꿔 다음 날 나와요');
+  A.innerHTML=S.wrong.length?`<p class="q">오늘 풀 문제 ${d.length}개${o?`, 내일부터 나올 문제 ${o}개`:''}</p><div class="row">${d.length?'<button class="go" data-a="redo">오늘 문제 풀기</button>':'<button data-a="redoall">지금 미리 풀기</button>'}</div>`:'<p class="q">다시 풀 문제가 없어요. 문제를 풀다 틀리면 여기에 모여요.</p>'}
+ else book(A)}
+
+const pad=()=>`<div class="pad">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button data-d="${d}">${d}</button>`).join('')}<button data-a="del" aria-label="지우기">지움</button><button class="go" data-a="ok">확인</button></div>`;
+function quiz(A){if(!P){const r=V.n==='redoq';P={r,list:r?V.w.map(w=>({...make(w.l,w.v,w.k),w})):many(V.l,V.v),i:0,good:0,try:0,st:''};IN=['','',''];at=1}
+ const q=P.list[P.i],N=P.list.length;head(P.r?'오답 다시 풀기':['기본 문제','응용 문제','심화 문제'][V.v],P.r?'숫자가 바뀌었어요':L[V.l].t);
+ if(!q){const ok=P.good>=Math.ceil(N*.6);if(!P.r&&ok)mark(V.l,String(V.v));
+  A.innerHTML=`<h2 style="font-size:34px">${N}문제 중 ${P.good}문제를 한 번에 맞혔어요</h2><p>${P.r?'맞힌 문제는 오답에서 빠졌어요.':ok?'이 단계를 마쳤어요.':'개념을 한 번 더 보고 다시 풀어 볼까요?'}${!P.r&&P.good<N?' 틀린 문제는 내일 숫자를 바꿔 다시 나와요.':''}</p><div class="row">${P.r?'<button class="go" data-nav="redo">확인</button>':`<button data-a="again">5문제 더</button>`.replace('5',N)+'<button class="go" data-les>단계 목록으로</button>'}</div>`;return}
+ if(q.e&&!P.eok){const t=P.t||=[];A.innerHTML=`<b>${P.i+1} / ${N}</b><div class="q">${q.q}</div><h2 style="font-size:24px">먼저 식을 만들어요</h2><div class="say big" style="min-height:84px">${t.map(x=>x.h||x).join(' ')||'<small>아래 수와 기호를 차례로 눌러요</small>'}</div>${P.m?`<div class="say no">${P.m}</div>`:''}<div class="row" style="justify-content:center">${q.e.c.map((x,i)=>`<button data-c="${i}" style="background:var(--pale);font-size:22px">${x.h}</button>`).join('')}</div><div class="row" style="justify-content:center;margin:12px 0">${['+','−','×','÷','(',')'].map(x=>`<button data-o="${x}" style="font-size:22px">${x}</button>`).join('')}</div><div class="row" style="justify-content:center"><button data-a="tdel">지움</button><button class="go" data-a="tok">식 확인</button><button data-a="hint">힌트 보기</button></div>${P.r?'':`<p>${back}</p>`}`;return}
+ const b=i=>`<button data-i="${i}" class="${at===i?'on':''}" aria-label="${['자연수','분자','분모'][i]}">${IN[i]||'&nbsp;'}</button>`,fin=P.st==='ok'||P.st==='show';
+ A.innerHTML=`<b>${P.i+1} / ${N}</b><div class="q">${q.q}</div>${P.eq?`<div class="say ok">내 식: ${P.eq}</div>`:''}<div class="ans">${b(0)}<div>${b(1)}<div class="bar"></div>${b(2)}</div></div>`+(P.m?`<div class="say ${P.st==='ok'?'ok':'no'}">${P.m}</div>`:'')+(fin?'<div class="row"><button class="go" data-a="nextq">다음 문제</button></div>':pad()+'<p><small>왼쪽은 자연수 칸이에요. 필요 없는 칸은 비워 두세요.</small></p><div class="row"><button data-a="hint">힌트 보기</button></div>')+(P.r?'':`<p>${back}</p>`)}
+function check(){const q=P.list[P.i],[w,a,b]=IN.map(x=>x===''?null:+x);
+ if(w===null&&a===null||(a===null)!==(b===null)||b===0){P.m='분자와 분모를 모두 적어 주세요. 답이 자연수면 왼쪽 칸만 적어요.';return render()}
+ const d=b||1,v=[(w||0)*d+(a||0),d];
+ if(same(v,q.a)){if(!P.try)P.good++;if(q.w&&!P.try){S.wrong=S.wrong.filter(x=>x.id!==q.w.id);save()}P.st='ok';
+  const neat=a===null||(g(a,b)===1&&(a<b||w===null));P.m=`<b>맞았어요!</b><p>${q.s}${end(q.a)}</p>${neat?'':'<p>더 간단한 기약분수나 대분수로도 나타내 보세요.</p>'}`}
+ else{P.try++;miss(q);if(P.try>2){P.st='show';P.m=`<b>풀이를 같이 봐요</b><p>${q.s}${end(q.a)}</p>`}else P.m=`<b>다시 생각해 봐요.</b><p>${q.h[P.try-1]}</p>`}
+ render()}
+function eqck(){const q=P.list[P.i],v=calc(P.t),d=S.eq[day()]||={f:0,t:0};
+ if(!v){P.m='식이 아직 완성되지 않았어요. 수와 기호를 번갈아 놓아 보세요.';return render()}
+ const ok=q.e.v.some(x=>same(v,x));P.et=(P.et||0)+1;
+ if(ok||P.et>2){d.t++;if(ok&&P.et===1&&(P.hn||0)<2)d.f++;save();P.eok=1;P.hn=0;P.eq=ok?P.t.map(x=>x.h||x).join(' '):`${q.e.m} <small>(이렇게 써요)</small>`;P.m=''}
+ else P.m=`<b>식을 다시 살펴봐요.</b><p>${q.h[P.et-1]}</p>`;
+ render()}
+function habit(A){head('식 쓰기 기록','답보다 식을 먼저 써요');const f=S.draft,ds=Object.entries(S.eq).filter(([d,x])=>d>day(-7)&&x.t),F=ds.reduce((a,[,x])=>a+x.f,0),N=ds.reduce((a,[,x])=>a+x.t,0),bar=(t,a,n)=>`<div style="margin:12px 0"><div class="row" style="justify-content:space-between"><b>${t}</b><b>${n?Math.round(a/n*100)+'%':'아직 없음'}</b></div><div style="height:22px;border-radius:6px;background:var(--line)"><i style="display:block;height:100%;border-radius:6px;background:var(--blue);width:${n?a/n*100:0}%"></i></div><small>${n?`${n}문제 중 ${a}문제`:''}</small></div>`,wk=S.bk.filter(x=>x.d>day(-7));
+ A.innerHTML=`<form id="hf"><label>교재<select id="hb" data-k="hb">${BOOK.map((x,i)=>`<option value="${i}" ${i==(V.b??f.hb??0)?'selected':''}>${x}</option>`).join('')}</select></label><label>푼 문제 수<input id="ht" data-k="ht" inputmode="numeric" maxlength="3" value="${esc(f.ht||'')}"></label><label>식을 쓴 문제 수<input id="hw" data-k="hw" inputmode="numeric" maxlength="3" value="${esc(f.hw||'')}"></label><button class="go">기록하기</button></form><p id="bm" role="status"></p>
+ <div class="say"><b>공책에 이렇게 써요</b><p>문제 번호를 쓰고, 식을 먼저 써요.</p><p>등호(=)를 세로로 맞추어 한 줄에 한 단계씩 계산해요.</p><p>답에는 단위까지 써요.</p></div>
+ <h2 style="font-size:26px">최근 7일</h2>${bar('프로그램에서 식을 한 번에 맞힘',F,N)}${bar('교재를 풀 때 공책에 식을 씀',wk.reduce((a,x)=>a+x.w,0),wk.reduce((a,x)=>a+x.t,0))}
+ ${[...S.bk].reverse().map(x=>`<div class="log"><span>${x.d.slice(5).replace('-','/')} ${BOOK[x.b]}<br><small>${x.t}문제 중 ${x.w}문제에 식을 씀</small></span><div class="row"><button data-hk="${x.id}" ${x.ok?'class="go"':''}>${x.ok?'공책 확인함':'어른이 공책 확인'}</button><button data-hr="${x.id}">삭제</button></div></div>`).join('')}`}
+function hsave(){const t=+$('#ht').value,w=$('#hw').value.trim()===''?NaN:+$('#hw').value;if(!Number.isInteger(t)||!Number.isInteger(w)||t<1||w<0||w>t){$('#bm').textContent='푼 문제 수와 식을 쓴 문제 수를 다시 확인해 주세요.';return}
+ S.bk.push({id:Date.now(),d:day(),b:+$('#hb').value,t,w});S.draft.ht=S.draft.hw='';save();if(V.step){mark(V.l,'b'+V.b0);return go({n:'les',l:V.l})}render()}
+function miss(q){if(q.w){const w=S.wrong.find(x=>x.id===q.w.id);if(w)w.due=day(1)}else if(!q.sv){q.sv=1;S.wrong.push({id:Date.now()+'-'+R(0,9999),l:q.l,v:q.v,k:q.k,due:day(1)})}save()}
+
+function book(A){const b=V.b??S.draft.b??0,f=S.draft;head('교재 오답 노트','교재에서 틀린 문제의 쪽과 번호를 적어요');
+ A.innerHTML=(V.step?`<div class="say"><b>${BOOK[b]}</b><p>${esc(L[V.l].t)} 부분을 풀고 채점한 뒤, 틀린 문제를 아래에 적어요.</p></div>`:'')+
+ `<form id="bf"><label>교재<select id="bb">${BOOK.map((x,i)=>`<option value="${i}" ${i==b?'selected':''}>${x}</option>`).join('')}</select></label><label>쪽<input id="bp" inputmode="numeric" maxlength="4" value="${esc(f.p||'')}"></label><label>문제 번호<input id="bn" maxlength="10" value="${esc(f.n||'')}"></label><label>왜 틀렸나요?<select id="bw">${WHY.map((x,i)=>`<option value="${i}" ${i==(f.w||0)?'selected':''}>${x}</option>`).join('')}</select></label><button class="go">적기</button></form><p id="bm" role="status"></p>`+
+ (V.step?`<div class="row"><button class="go" data-a="bdone">채점 끝, 식 쓰기 기록하러 가기</button><button data-nav="help">막혔어요</button>${back}</div>`:'')+
+ (S.log.length?`<h2 style="font-size:26px;margin-top:24px">틀린 이유</h2>${WHY.map((x,i)=>{const c=S.log.filter(r=>r.w===i).length;return`<div class="row" style="flex-wrap:nowrap;margin:8px 0"><span style="width:9em;flex:none">${x}</span><span style="flex:1"><i style="display:block;height:18px;border-radius:4px;background:var(--blue);width:${c/S.log.length*100}%"></i></span><b>${c}</b></div>`}).join('')}<h2 style="font-size:26px;margin:24px 0 8px">다시 풀 문제</h2>`+[...S.log].sort((x,y)=>x.ok-y.ok||y.id-x.id).map(r=>`<div class="log ${r.ok?'done':''}"><span>${BOOK[r.b]} ${esc(r.p)}쪽 ${esc(r.n)}번<br><small>${WHY[r.w]} · ${r.d.slice(5).replace('-','/')}</small></span><div class="row"><button data-ok="${r.id}">${r.ok?'되돌리기':'다시 맞힘'}</button><button data-rm="${r.id}">삭제</button></div></div>`).join(''):'<p>아직 적은 문제가 없어요.</p>')}
+
+function help(A){const f=S.draft,box=(id,t,k,x='')=>`<label>${t}<input id="${id}" data-k="${k}" value="${esc(f[k]||'')}" ${x}></label>`,nm='inputmode="numeric" maxlength="3"',out='<div class="row"><button data-nav="help">처음으로</button><button data-go="ask">그래도 모르겠어요</button></div>';
+ if(V.n==='help'){head('막혔어요','혼자서 다시 시작하는 방법이에요');const n=S.ask.filter(x=>!x.ok).length;
+  A.innerHTML=`<button class="step go" data-go="solve"><span>계산이 막혔어요: 내 문제의 수를 넣어 보기</span></button><h2 style="font-size:26px;margin:24px 0 10px">어떤 문제랑 비슷한가요?</h2>${HELP.map((h,i)=>`<button class="step" data-h="${i}"><span><b>${h[1]}</b><br><small>${h[2]}</small></span></button>`).join('')}<button class="step bk" data-go="ask"><span><b>질문함</b><br><small>다 해 봐도 모르면 적어 두고 다음 문제로 넘어가요</small></span><b>${n?n+'개':''}</b></button>`}
+ else if(V.n==='solve'){head('내 문제의 수 넣어 보기','나누어지는 수와 나누는 자연수를 적어요');
+  A.innerHTML=`<form id="sf">${box('sw','자연수 부분','sw',nm)}${box('sa','분자','sa',nm)}${box('sb','분모','sb',nm)}${box('sn','÷ 나누는 수','sn',nm)}<button class="go">도와줘</button></form><p id="bm" role="status"><small>자연수면 자연수 칸만, 진분수면 분자와 분모만 적어요.</small></p>`;
+  if(V.p){const p=V.p,[a,b]=p.x,pic=Math.ceil(a/b)<5&&b<13&&p.n<11,l=a%p.n||b===1?3:2,st=[talk(p,1,l),talk(p,2,l),`÷ ${p.n}${nun(p.n)} × ${fr(1,p.n)} 과 같아요. 공책에 ${fr(a,b)} × ${fr(1,p.n)} 을 먼저 계산해 보세요.`,`${way(p)}${end(dv(p.x,p.n))}`];
+   A.innerHTML+=`<div class="big">${show(p)} ÷ ${p.n}</div>${pic?draw(p,Math.min(V.st,3)===3&&V.st<4?2:Math.min(V.st,3),l):''}${st.slice(0,V.st).map(x=>`<div class="say">${x}</div>`).join('')}${V.st<4?`<div class="row"><button class="go" data-a="more">${V.st===3?'내 답과 맞춰 보기':'다음 힌트'}</button></div>`:''}`}
+  A.innerHTML+=out}
+ else if(V.n==='type'){const h=HELP[V.h];V.q||=T[h[0]](nums(R(3,4)));V.st||=0;const q=V.q,all=[...q.h,q.s+end(q.a)];head(h[1],'생각하는 순서를 보고 비슷한 문제를 따라 해요');
+  A.innerHTML=`<ol class="q" style="padding-left:1.3em">${h[3].map(x=>`<li>${x}</li>`).join('')}</ol><h2 style="font-size:26px">비슷한 문제로 따라 하기</h2><div class="q">${q.q}</div>${all.slice(0,V.st).map(x=>`<div class="say">${x}</div>`).join('')}<div class="row">${V.st<all.length?`<button class="go" data-a="more">${V.st===all.length-1?'풀이 보기':'다음 힌트'}</button>`:''}<button data-a="newq">다른 문제로</button></div><p>순서를 알겠으면 교재 문제로 돌아가서 똑같이 해 보세요.</p>${out}`}
+ else{head('질문함','적어 두고 다음 문제로 넘어가요. 나중에 어른과 같이 봐요');
+  A.innerHTML=`<form id="af"><label>교재<select id="ab" data-k="ab">${BOOK.map((x,i)=>`<option value="${i}" ${i==(f.ab||0)?'selected':''}>${x}</option>`).join('')}</select></label>${box('ap','쪽','ap','inputmode="numeric" maxlength="4"')}${box('an','문제 번호','an','maxlength="10"')}<label>어디서 막혔나요?<select id="aw" data-k="aw">${WHERE.map((x,i)=>`<option value="${i}" ${i==(f.aw||0)?'selected':''}>${x}</option>`).join('')}</select></label><label>문제 사진<input id="af1" type="file" accept="image/*"></label><button class="go">질문함에 넣기</button></form><p id="bm" role="status"></p>${[...S.ask].sort((x,y)=>(x.ok||0)-(y.ok||0)||y.id-x.id).map(x=>`<div class="log ${x.ok?'done':''}"><span>${BOOK[x.b]} ${esc(x.p)}쪽 ${esc(x.n)}번<br><small>${WHERE[x.w]} · ${x.d.slice(5).replace('-','/')}</small></span><div class="row"><button data-ak="${x.id}">${x.ok?'되돌리기':'해결했어요'}</button><button data-ar="${x.id}">삭제</button></div></div>${x.img&&!x.ok?`<img src="${esc(x.img)}" alt="문제 사진" style="max-width:100%;border-radius:10px;margin:8px 0">`:''}`).join('')||'<p>아직 질문이 없어요.</p>'}`}}
+const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image;i.onload=()=>{const k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.6))};i.onerror=no;i.src=u});
+async function ask(){const p=$('#ap').value.trim(),n=$('#an').value.trim(),fl=$('#af1').files[0],m=$('#bm');if(!p||!n){m.textContent='쪽과 문제 번호를 적어 주세요.';return}
+ const o={id:Date.now(),b:+$('#ab').value,w:+$('#aw').value,p,n,d:day()};let t='질문함에 넣었어요. 이제 다음 문제로 넘어가요.';
+ if(fl)try{o.img=await shrink(fl)}catch(e){t='사진은 열 수 없어서 쪽과 번호만 넣었어요.'}
+ S.ask.push(o);S.draft.an='';if(!save()&&o.img){delete o.img;save();t='사진을 저장할 자리가 없어서 쪽과 번호만 넣었어요. 해결한 질문을 지우면 자리가 생겨요.'}
+ render();$('#bm').textContent=t}
+function solve(){const[w,a,b,n]=['sw','sa','sb','sn'].map(i=>+$('#'+i).value||0),m=$('#bm');
+ if(!n||!a!==!b||!w&&!a||![w,a,b,n].every(Number.isInteger)||Math.min(w,a,b,n)<0){m.textContent='수를 다시 확인해 주세요. 분자와 분모는 함께 적고, 나누는 수는 꼭 적어요.';return}
+ const d=b||1;V.p={x:[w*d+a,d],n,m:w&&a?1:0};V.st=1;render()}
+
+addEventListener('input',e=>{if(e.target.dataset.k){S.draft[e.target.dataset.k]=e.target.value;save();return}const k={bb:'b',bp:'p',bn:'n',bw:'w'}[e.target.id];if(k){S.draft[k]=e.target.value;if(k==='b')V.b=+e.target.value;save()}});
+addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='hf')return hsave();if(e.target.id==='af')return ask();if(e.target.id==='sf')return solve();const p=$('#bp').value.trim(),n=$('#bn').value.trim();if(!p||!n){$('#bm').textContent='쪽과 문제 번호를 적어 주세요.';return}
+ S.log.push({id:Date.now(),b:+$('#bb').value,p,n,w:+$('#bw').value,d:day(),ok:false});S.draft={b:+$('#bb').value,p,n:'',w:0};save();render();$('#bn').focus()});
+function key(d){if(V.n==='with')at=0;if(IN[at].length<3){IN[at]+=d;P.m=V.n==='with'?'':P.st?P.m:P.m;render()}}
+function act(a){const l=V.l;
+ if(a==='next')V.st++;else if(a==='prev')V.st--;else if(a==='other'){do{V.p=nums(l)}while(V.p.x[0]/V.p.x[1]>4||V.p.x[0]>12);V.st=1}
+ else if(a==='seen'){mark(l,'see');return go({n:'les',l})}
+ else if(a==='again')P=null;else if(a==='more')V.st++;else if(a==='tdel')P.t.pop();else if(a==='tok')return eqck();else if(a==='newq'){V.q=null;V.st=0}
+ else if(a==='del')IN[at]=IN[at].slice(0,-1);
+ else if(a==='ok'){if(V.n!=='with')return check();const s=P.g[P.i];if(IN[0]==='')return;if(+IN[0]===s[1]){P.old.push(s[0].replace(/ □는\?$/,'').replace('□',`<b style="color:var(--blue)">${s[1]}</b>`)+(s[0].includes('□')?'':` <b>${s[1]}</b>`));P.i++;P.m='';if(P.i>=P.g.length)mark(l,'with')}else P.m=s[2];IN=['','','']}
+ else if(a==='hint'){const q=P.list[P.i];P.hn=Math.min((P.hn||0)+1,q.h.length);P.m=q.h.slice(0,P.hn).map(x=>`<p>${x}</p>`).join('')}
+ else if(a==='nextq'){P.i++;P.try=0;P.hn=0;P.t=[];P.eok=P.et=0;P.eq='';P.st='';P.m='';IN=['','',''];at=1;render();return scrollTo(0,0)}
+ else if(a==='redo'||a==='redoall')return go({n:'redoq',w:(a==='redo'?due():S.wrong).slice(0,10)});
+ else if(a==='bdone'){return go({n:'eq',step:1,l,b:V.b0,b0:V.b0})}
+ render()}
+addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.c||d.o){if(P.t.length<15){P.t.push(d.o||P.list[P.i].e.c[+d.c]);P.m='';render()}}
+ else if(d.hk){const x=S.bk.find(x=>x.id==d.hk);x.ok=!x.ok;save();render()}else if(d.hr){S.bk=S.bk.filter(x=>x.id!=d.hr);save();render()}
+ else if(d.go)go({n:d.go});else if(d.h)go({n:'type',h:+d.h});else if(d.ak){const x=S.ask.find(x=>x.id==d.ak);x.ok=x.ok?0:1;if(x.ok)delete x.img;save();render()}else if(d.ar){S.ask=S.ask.filter(x=>x.id!=d.ar);save();render()}
+ else if(d.nav)go({n:d.nav});else if('les'in d)go({n:'les',l:V.l});else if(d.l)go({n:'les',l:+d.l});
+ else if(d.s){const l=V.l,s=d.s;go(s[0]==='b'?{n:'book',step:1,l,b:+s[1],b0:+s[1]}:+s>=0?{n:'quiz',l,v:+s}:{n:s,l})}
+ else if(d.d)key(d.d);else if(d.i){at=+d.i;render()}else if(d.a)act(d.a);
+ else if(d.ok){const r=S.log.find(x=>x.id==d.ok);r.ok=!r.ok;save();render()}else if(d.rm){S.log=S.log.filter(x=>x.id!=d.rm);save();render()}});
+addEventListener('keydown',e=>{if(!P||P.list&&P.list[P.i]?.e&&!P.eok||/INPUT|SELECT/.test(e.target.tagName)||P.st==='ok'||P.st==='show'||V.n==='with'&&!P.g[P.i])return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')act('del');else if(e.key==='Enter'&&e.target.tagName!=='BUTTON')act('ok')});
+render();
+}
+</script><script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body></html>

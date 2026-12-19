@@ -100,6 +100,11 @@ input.book{font-size:16px;border:2px dashed var(--ink);border-radius:10px;backgr
 .tw th,.tw td{font-weight:400;text-align:center;padding:8px 3px;border-right:2px solid #ddd6ef;border-bottom:2px solid #ddd6ef;word-break:keep-all}.tw tr:last-child>*{border-bottom:0}.tw tr>*:last-child{border-right:0}
 .tw th[scope=row]{width:88px;text-align:left;padding-left:8px;background:#e4d6ff}.tw thead th{background:var(--sun);padding:0}.tw thead th:first-child{width:88px}
 .tw thead button{width:100%;min-height:52px;border:0;border-radius:0;box-shadow:none;padding:4px 0;background:transparent;line-height:1.2}.tw thead button:hover,.tw thead button:active{transform:none;box-shadow:none}
+.tw td button{width:100%;min-height:44px;border:2px dashed #8d7cc4;border-radius:10px;box-shadow:none;background:transparent;padding:2px;font-size:16px;line-height:1.25}.tw td button:hover,.tw td button:active{transform:none;box-shadow:none;background:#fff0a8}
+.edbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+dialog{border:4px solid var(--ink);border-radius:24px;background:var(--paper);color:var(--ink);width:min(94vw,440px);padding:18px;box-shadow:7px 7px 0 var(--ink)}dialog::backdrop{background:#2b235099}
+dialog h2{font-weight:400;font-size:24px;margin:0 0 10px}dialog label{display:block;margin:10px 0}dialog input:not([type=radio]):not([type=checkbox]),dialog select{display:block;width:100%;min-height:46px;font:inherit;font-size:18px;color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:6px 10px;background:#fff}
+dialog input[type=radio],dialog input[type=checkbox]{width:22px;height:22px;vertical-align:-5px;margin-right:6px}dialog .err{color:#b3154a;min-height:1.4em;margin:6px 0}dialog .edbar button{min-height:46px}
 .tw .sel{background:#fff0a8}.tw thead .sel{background:var(--pink)}.tw td.ok{background:#c8f5de}.tw small{display:block;font-size:13px;color:#5b5486}
 </style>
 </head>
@@ -147,6 +152,7 @@ input.book{font-size:16px;border:2px dashed var(--ink);border-radius:10px;backgr
     <input type="file" id="file" accept=".json,application/json" hidden>
   </div>
 </main>
+<dialog id="dlg"></dialog>
 <div id="toast"></div>
 
 <script>
@@ -269,9 +275,9 @@ function render() {
   $('#list').innerHTML = n ? d.missions.map(m => m.ahead ? `<div class="m"><span class="emo">${esc(m.emoji)}</span><div class="col"><small>${esc(m.time)}</small><span style="font-size:19px;padding-left:4px">${esc(m.text)}</span></div></div>` : `<div class="m ${m.done ? 'done' : ''}" data-id="${m.id}">
       <button class="chk" data-a="chk" aria-label="완료">${m.done ? '✔️' : ''}</button>
       <button class="emo" data-a="emo" aria-label="아이콘 바꾸기">${esc(m.emoji || '⭐')}</button>
-      <div class="col">${m.time ? `<small>${esc(m.time)}</small>` : ''}<input class="txt" data-a="txt" value="${esc(m.text)}" maxlength="40" aria-label="미션 내용">${m.hasBook ? `<input class="book" data-a="book" value="${esc(m.book)}" maxlength="60" placeholder="읽은 책 제목" aria-label="읽은 책 제목">` : ''}</div>
+      <div class="col">${m.time ? `<small>${esc(m.time)}</small>` : ''}<input class="txt" data-a="txt" value="${esc(m.text)}" ${m.pk ? 'readonly' : ''} maxlength="40" aria-label="미션 내용">${m.hasBook ? `<input class="book" data-a="book" value="${esc(m.book)}" maxlength="60" placeholder="읽은 책 제목" aria-label="읽은 책 제목">` : ''}</div>
       ${m.pk ? '' : `<button class="rep ${m.repeat ? 'on' : ''}" data-a="rep" title="매일 반복">🔁</button>`}
-      <button class="del" data-a="del" aria-label="삭제">✕</button></div>`).join('')
+      ${m.pk ? '' : '<button class="del" data-a="del" aria-label="삭제">✕</button>'}</div>`).join('')
     : '<div class="empty">🌱 아직 미션이 없어요!<br>아래에 오늘 할 일을 적어 보세요.</div>';
   $('#bonus').innerHTML = all ? '<div class="bonus">🎉 전부 해냈어요! 보너스 +2 🪙🪙</div>' : '';
   if (data.plan) { const ks = Object.keys(data.plan.days).sort(), n = Math.round((parse(cur) - parse(ks[0])) / 864e5);
@@ -279,18 +285,24 @@ function render() {
   renderPlan();
   renderCoins();
 }
-let planWeek = '';
+let planWeek = '', editing = false, undo = [];
+const base = t => t.replace(/\s*\d.*$/, '') || t;
+function rowName(e, wk) {
+  const p = data.plan, all = [...wk, ...planDays()].flatMap(k => p.days[k] || []).map(x => p.items[x]).filter(i => i.emoji === e).map(i => base(i.text));
+  return all.sort((a, b) => all.filter(x => x === b).length - all.filter(x => x === a).length)[0];
+}
 function table() {
-  const p = data.plan, wk = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(planWeek, i)), rows = [...new Set(Object.values(p.items).map(i => i.emoji))];
+  const p = data.plan, wk = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(planWeek, i)), used = Object.values(p.days).flat(), rows = [...new Set(Object.keys(p.items).filter(x => used.includes(x)).map(x => p.items[x].emoji))];
   const sel = k => k === cur ? 'sel' : '';
   return `<table><thead><tr><th></th>${wk.map(k => `<th class="${sel(k)}"><button data-day="${k}" aria-label="${k} 보기">${DOW[parse(k).getDay()]}<br>${parse(k).getMonth() + 1}/${parse(k).getDate()}</button></th>`).join('')}</tr></thead><tbody>`
     + rows.map(e => {
-      const name = Object.values(p.items).find(i => i.emoji === e).text.replace(/\s*\d.*$/, '');
+      const name = rowName(e, wk);
       const cells = wk.map(k => {
-        const x = (p.days[k] || []).find(x => p.items[x].emoji === e); if (!x) return `<td class="${sel(k)}"></td>`;
+        const x = (p.days[k] || []).find(x => p.items[x].emoji === e); const can = editing && k >= todayStr() && Object.hasOwn(p.days, k), btn = h => can ? `<button data-cell="${k}" data-e="${esc(e)}">${h}</button>` : h;
+        if (!x) return `<td class="${sel(k)}">${can ? btn('+') : ''}</td>`;
         const i = p.items[x], [, t, go] = i.time.match(/^([^(]*)(?:\((.*)\))?$/) || [0, i.time], len = go || (i.text.match(/\d.*$/) || [''])[0];
         const ok = data.days[k]?.missions.some(m => m.pk === x && m.done);
-        return `<td class="${ok ? 'ok' : sel(k)}">${ok ? '✔️ ' : ''}${esc(t.trim())}${len ? `<small>${esc(len)}</small>` : ''}</td>`;
+        return `<td class="${ok ? 'ok' : sel(k)}">${btn(`${ok ? '✔️ ' : ''}${esc(t.trim())}${base(i.text) !== name ? `<small>${esc(base(i.text))}</small>` : ''}${len ? `<small>${esc(len)}</small>` : ''}`)}</td>`;
       });
       return `<tr><th scope="row">${esc(e)} ${esc(name)}</th>${cells.join('')}</tr>`;
     }).join('') + '</tbody></table>';
@@ -304,7 +316,8 @@ function renderPlan() {
   for (const k of Object.keys(data.days).sort()) for (const m of data.days[k].missions) if (m.book && !books.includes(m.book)) books.push(m.book);
   $('#plan').innerHTML = `<div class="nav"><button class="white" data-p="-7" aria-label="지난주" ${planWeek <= a ? 'style="visibility:hidden"' : ''}>◀</button>
     <div class="d">🗓️ ${esc(p.title)} ${md(planWeek)}~${md(addDays(planWeek, 6))}</div><button class="white" data-p="7" aria-label="다음 주" ${planWeek >= z ? 'style="visibility:hidden"' : ''}>▶</button></div>`
-    + `<div class="tw">${table()}</div>`
+    + `<div class="tw">${table()}</div>
+      <div class="edbar">${editing ? `<button class="sm" data-ed="new">새 할 일</button><button class="white sm" data-ed="undo" ${undo.length ? '' : 'disabled style="opacity:.4"'}>방금 것 되돌리기</button><button class="white sm" data-ed="orig">처음 일정으로</button><button class="pink sm" data-ed="off">고치기 끝</button>` : '<button class="white sm" data-ed="on">일정 고치기</button>'}</div>${editing ? '<p class="hint">고칠 칸을 누르세요. 빈칸은 +를 눌러 새로 넣어요.</p>' : ''}`
     + (books.length ? `<div class="pday"><b>📚 읽은 책 ${books.length}권</b><br>${books.map(b => `<span>${esc(b)}</span>`).join('')}</div>` : '');
 }
 function renderCoins() {
@@ -383,7 +396,7 @@ $('#reset').onclick = () => {
 };
 $('#export').onclick = () => {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ ...data, pin: undefined }, null, 1)], { type: 'application/json' }));
   a.download = `winter-mission-backup-${todayStr()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   toast('💾 백업 파일을 저장했어요');
 };
@@ -394,7 +407,7 @@ $('#file').onchange = async e => {
     const d = JSON.parse(await f.text());
     if (!d || typeof d.days !== 'object') throw 0;
     if (!confirm('지금 데이터를 백업 파일 내용으로 바꿀까요?')) return;
-    data = { name: d.name || '', days: d.days, plan: d.plan || data.plan }; save();
+    data = { name: d.name || '', days: d.days, plan: d.plan || data.plan, orig: d.orig || (d.plan ? null : data.orig), pin: data.pin }; save();
     $('#name').value = data.name; cur = todayStr(); ensureDay(cur); save(); render(); toast('📂 불러왔어요!');
   } catch { alert('올바른 백업 파일이 아니에요.'); }
 };
@@ -416,9 +429,92 @@ $('#lock').onsubmit = async e => {
 $('#plan').addEventListener('click', e => { const day = e.target.closest('[data-day]'); if (day) { const k = day.dataset.day; if (k <= lastDay()) { move(k); $('#dLabel').scrollIntoView({ block: 'center', behavior: 'smooth' }); } return; }
   const b = e.target.closest('[data-p]'); if (b) { planWeek = addDays(planWeek, +b.dataset.p); renderPlan(); } });
 
+/* ---------- 일정 고치기 (어른용) ---------- */
+const dlg = $('#dlg'), hash = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('winter:' + t)))].map(b => b.toString(16).padStart(2, '0')).join('');
+// 시간 글자로 하루 순서를 정한다. 1시~8시는 오후로 본다.
+const order = t => { const m = t.match(/(\d{1,2}):(\d\d)/) || t.match(/(\d{1,2})시/); if (m) { let h = +m[1]; if (h < 9 && !t.includes('오전') || h < 12 && /오후|저녁|밤/.test(t)) h += 12; return h + (+m[2] || 0) / 60; } return /아침|오전/.test(t) ? 8 : /점심/.test(t) ? 12 : /오후/.test(t) ? 13 : /저녁|밤/.test(t) ? 21 : 18; };
+const full = i => ({ time: i.time, text: i.text, emoji: i.emoji, hasBook: i.book });
+function syncDay(k) {
+  const d = data.days[k], p = data.plan; if (!d) return;
+  const ks = p.days[k] || [], own = d.missions.filter(m => !m.pk), old = d.missions.filter(m => m.pk);
+  d.missions = [...own, ...ks.map(x => old.find(m => m.pk === x) || { id: uid(), pk: x, ...full(p.items[x]), done: false, repeat: false }), ...old.filter(m => m.done && !ks.includes(m.pk))];
+}
+const snap = () => { data.orig ||= JSON.parse(JSON.stringify(data.plan)); undo.push(JSON.stringify({ plan: data.plan, today: data.days[todayStr()] })); if (undo.length > 20) undo.shift(); };
+// item 이 null 이면 지우기. all 이면 그날부터 같은 요일을 모두 바꾼다.
+function change(day, emoji, item, all) {
+  const p = data.plan, had = p.days[day].some(x => p.items[x].emoji === emoji); snap();
+  let nk = null; if (item) { nk = 'u' + uid(); p.items[nk] = item; }
+  for (const k of all ? planDays().filter(k => k >= day && parse(k).getDay() === parse(day).getDay()) : [day]) {
+    const ks = p.days[k], i = ks.findIndex(x => p.items[x].emoji === emoji);
+    if (i < 0 && had) continue;
+    if (nk && i >= 0) { const m = data.days[k]?.missions.find(m => m.pk === ks[i]); if (m) Object.assign(m, full(item), { pk: nk }); }
+    p.days[k] = [...ks.filter((x, j) => j !== i), ...(nk ? [nk] : [])].sort((a, b) => order(p.items[a].time) - order(p.items[b].time));
+    syncDay(k);
+  }
+  save(); render();
+}
+const dayName = k => `${parse(k).getMonth() + 1}/${parse(k).getDate()} (${DOW[parse(k).getDay()]})`;
+function openCell(day, emoji) {
+  const p = data.plan, x = p.days[day]?.find(x => p.items[x].emoji === emoji), like = Object.values(p.items).find(i => i.emoji === emoji), i = x ? p.items[x] : { time: '', text: like?.text || '', book: like?.book }, w = DOW[parse(day).getDay()];
+  const free = ['🧹', '🎹', '🎨', '🏃', '🔢', '🧩', '🌍', '🍳', '🏊', '🎬', '⭐', '💧'].filter(e => !Object.values(p.days).flat().some(x => p.items[x].emoji === e));
+  dlg.innerHTML = `<form method="dialog" id="ef"><h2>${emoji ? esc(emoji) + ' ' + dayName(day) : '새 할 일'}</h2>
+    ${emoji ? '' : `<label>날짜<input type="date" id="eDay" value="${day}" min="${[todayStr(), planDays()[0]].sort().pop()}" max="${lastDay()}" required></label><label>그림<select id="eEmo">${free.map(e => `<option>${e}</option>`).join('')}</select></label>`}
+    <label>시간<input id="eTime" maxlength="20" value="${esc(i.time)}" placeholder="예: 5:00, 저녁"></label>
+    <label>할 일<input id="eText" maxlength="40" value="${esc(i.text)}" placeholder="예: 테니스"></label>
+    <label><input type="checkbox" id="eBook" ${i.book ? 'checked' : ''}>책 제목 적는 칸 넣기</label>
+    <label><input type="radio" name="sc" value="" checked>이날만</label><label><input type="radio" name="sc" value="1"><span id="eAll">이날부터 ${w}요일 모두</span></label>
+    <p class="err" id="eErr" role="status"></p><div class="edbar"><button type="button" class="white" data-x="no">취소</button>${x ? '<button type="button" class="pink" data-x="del">지우기</button>' : ''}<button>저장</button></div></form>`;
+  const all = () => $('#ef').elements.sc.value === '1';
+  if (!emoji) $('#eDay').onchange = e => { if (e.target.value) $('#eAll').textContent = `이날부터 ${DOW[parse(e.target.value).getDay()]}요일 모두`; };
+  $('#ef').onclick = e => { const a = e.target.dataset.x; if (!a) return; if (a === 'del') { change(day, emoji, null, all()); toast('지웠어요'); } dlg.close(); };
+  $('#ef').onsubmit = e => {
+    e.preventDefault(); const time = $('#eTime').value.trim(), text = $('#eText').value.trim(), k = emoji ? day : $('#eDay').value, em = emoji || $('#eEmo').value;
+    if (!time || !text) { $('#eErr').textContent = '시간과 할 일을 모두 적어 주세요.'; return; }
+    if (!Object.hasOwn(data.plan.days, k) || k < todayStr()) { $('#eErr').textContent = '방학 기간의 날짜를 골라 주세요.'; return; }
+    change(k, em, { time, text, emoji: em, book: $('#eBook').checked }, all()); dlg.close(); toast('일정을 고쳤어요');
+  };
+  dlg.showModal();
+}
+function askPin(reset) {
+  const set = reset || !data.pin;
+  dlg.innerHTML = `<form method="dialog" id="pf"><h2>${set ? '어른 비밀번호 만들기' : '어른 비밀번호'}</h2>${set ? '<label>앱을 열 때 쓴 암호<input id="pOld" autocapitalize="off" autocomplete="off" spellcheck="false"></label>' : ''}
+    <label>${set ? '새 비밀번호 (숫자 4자리 이상)' : '숫자 비밀번호'}<input id="pNew" type="password" inputmode="numeric" autocomplete="off" maxlength="12"></label>
+    <p class="err" id="pErr" role="status"></p><div class="edbar"><button type="button" class="white" data-x="no">취소</button>${set ? '' : '<button type="button" class="white" data-x="re">잊어버렸어요</button>'}<button>확인</button></div></form>`;
+  $('#pf').onclick = e => { const a = e.target.dataset.x; if (a === 'no') dlg.close(); if (a === 're') askPin(true); };
+  $('#pf').onsubmit = async e => {
+    e.preventDefault(); const n = $('#pNew').value, err = $('#pErr');
+    if (set) {
+      if (!/^\d{4,}$/.test(n)) { err.textContent = '숫자 4자리 이상으로 정해 주세요.'; return; }
+      err.textContent = '확인하는 중이에요...';
+      try { await unlock($('#pOld').value); } catch { err.textContent = '앱 암호가 맞지 않아요.'; return; }
+      data.pin = await hash(n); save();
+    } else if (await hash(n) !== data.pin) { err.textContent = '비밀번호가 맞지 않아요.'; return; }
+    dlg.close(); editing = true; renderPlan();
+  };
+  if (!dlg.open) dlg.showModal();
+}
+$('#plan').addEventListener('click', e => {
+  const b = e.target.closest('[data-cell],[data-ed]'); if (!b) return;
+  if (b.dataset.cell) return openCell(b.dataset.cell, b.dataset.e);
+  const a = b.dataset.ed, t = todayStr();
+  if (a === 'on') return askPin();
+  if (a === 'off') { editing = false; undo = []; }
+  if (a === 'new') return openCell([t, cur, planDays()[0]].sort().pop(), '');
+  if (a === 'undo' && undo.length) { const u = JSON.parse(undo.pop()); data.plan = u.plan; if (u.today) data.days[t] = u.today; save(); toast('되돌렸어요'); }
+  if (a === 'orig') {
+    if (!data.orig) return toast('고친 일정이 없어요');
+    if (!confirm('오늘부터의 일정을 처음대로 되돌릴까요?\n(체크한 기록은 남아요)')) return;
+    snap(); Object.assign(data.plan.items, data.orig.items);
+    for (const k of planDays()) if (k >= t) data.plan.days[k] = [...data.orig.days[k]];
+    syncDay(t); save(); toast('처음 일정으로 되돌렸어요');
+  }
+  render();
+});
+
 // 앱을 켜 둔 채 날이 바뀌면 오늘로 넘어간다.
 let seen = todayStr();
 document.addEventListener('visibilitychange', () => {
+  if (document.hidden && editing) { editing = false; undo = []; dlg.close(); renderPlan(); }
   const t = todayStr(); if (document.hidden || t === seen) return;
   if (cur === seen || cur < t && cur > seen) cur = t; seen = t; planWeek = ''; ensureDay(t); save(); render();
 });

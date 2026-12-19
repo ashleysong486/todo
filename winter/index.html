@@ -96,6 +96,11 @@ input.book{font-size:16px;border:2px dashed var(--ink);border-radius:10px;backgr
 #toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:10px 22px;border-radius:999px;border:3px solid #fff;font-size:20px;transition:transform .35s;z-index:40}
 #toast.show{transform:translateX(-50%) translateY(0)}
 [hidden]{display:none!important}
+.tw{overflow-x:auto;margin:0 -6px}.tw table{border-collapse:separate;border-spacing:0;width:100%;min-width:620px;background:#fff;border:3px solid var(--ink);border-radius:14px;overflow:hidden;font-size:16px;line-height:1.25;table-layout:fixed}
+.tw th,.tw td{font-weight:400;text-align:center;padding:8px 3px;border-right:2px solid #ddd6ef;border-bottom:2px solid #ddd6ef;word-break:keep-all}.tw tr:last-child>*{border-bottom:0}.tw tr>*:last-child{border-right:0}
+.tw th[scope=row]{width:88px;text-align:left;padding-left:8px;background:#e4d6ff}.tw thead th{background:var(--sun);padding:0}.tw thead th:first-child{width:88px}
+.tw thead button{width:100%;min-height:52px;border:0;border-radius:0;box-shadow:none;padding:4px 0;background:transparent;line-height:1.2}.tw thead button:hover,.tw thead button:active{transform:none;box-shadow:none}
+.tw .sel{background:#fff0a8}.tw thead .sel{background:var(--pink)}.tw td.ok{background:#c8f5de}.tw small{display:block;font-size:13px;color:#5b5486}
 </style>
 </head>
 <body>
@@ -123,7 +128,6 @@ input.book{font-size:16px;border:2px dashed var(--ink);border-radius:10px;backgr
     <div id="list"></div>
     <div id="bonus"></div><p id="dd" style="text-align:center;margin:8px 0"></p>
     <div class="add"><input id="newText" maxlength="40" placeholder="새 미션을 적고 Enter ✏️"><button id="addBtn">추가</button></div>
-    <p class="hint">🔁 를 켜 두면 내일도 자동으로 나와요 · 미션 1개 완료 +1 코인 · 전부 완료하면 보너스 +2 코인!</p>
     <div style="text-align:center;margin-top:10px"><button id="goToday" class="white sm">오늘로 가기</button></div>
   </div>
 
@@ -244,18 +248,25 @@ function confetti() {
 }
 
 /* ---------- 표시 ---------- */
+const planDays = () => data.plan ? Object.keys(data.plan.days).sort() : [];
+const lastDay = () => [todayStr(), ...planDays().slice(-1)].sort().pop();
+// 앞으로 올 날은 일정만 보여 주고 체크는 그날이 되면 할 수 있다.
+const preview = k => data.plan && Object.hasOwn(data.plan.days, k) ? data.plan.days[k].map(x => ({ ...data.plan.items[x], ahead: true })) : [];
+function move(to) { cur = to; planWeek = weekStart(cur); render(); }
 function render() {
   if (cur <= todayStr() && data.plan && Object.hasOwn(data.plan.days, cur)) { ensureDay(cur); save(); }
-  const d = data.days[cur] || { missions: [] };
+  const d = cur > todayStr() ? { missions: preview(cur) } : data.days[cur] || { missions: [] };
   const n = d.missions.length, done = d.missions.filter(m => m.done).length, all = n > 0 && done === n;
   const dt = parse(cur);
   $('#dLabel').textContent = `${dt.getMonth() + 1}월 ${dt.getDate()}일 (${DOW[dt.getDay()]})`;
   $('#todayTag').style.display = cur === todayStr() ? '' : 'none';
-  $('#next').style.visibility = cur >= todayStr() ? 'hidden' : '';
+  const ahead = cur > todayStr();
+  $('#next').style.visibility = cur >= lastDay() ? 'hidden' : '';
+  $('#newText').parentElement.style.display = ahead ? 'none' : '';
   $('#goToday').style.display = cur === todayStr() ? 'none' : '';
   $('#progBar').style.width = n ? done / n * 100 + '%' : '0';
-  $('#progTxt').textContent = n ? `${done} / ${n} 완료` : '미션을 추가해 봐요';
-  $('#list').innerHTML = n ? d.missions.map(m => `<div class="m ${m.done ? 'done' : ''}" data-id="${m.id}">
+  $('#progTxt').textContent = ahead ? `할 일 ${n}개` : n ? `${done} / ${n} 완료` : '미션을 추가해 봐요';
+  $('#list').innerHTML = n ? d.missions.map(m => m.ahead ? `<div class="m"><span class="emo">${esc(m.emoji)}</span><div class="col"><small>${esc(m.time)}</small><span style="font-size:19px;padding-left:4px">${esc(m.text)}</span></div></div>` : `<div class="m ${m.done ? 'done' : ''}" data-id="${m.id}">
       <button class="chk" data-a="chk" aria-label="완료">${m.done ? '✔️' : ''}</button>
       <button class="emo" data-a="emo" aria-label="아이콘 바꾸기">${esc(m.emoji || '⭐')}</button>
       <div class="col">${m.time ? `<small>${esc(m.time)}</small>` : ''}<input class="txt" data-a="txt" value="${esc(m.text)}" maxlength="40" aria-label="미션 내용">${m.hasBook ? `<input class="book" data-a="book" value="${esc(m.book)}" maxlength="60" placeholder="읽은 책 제목" aria-label="읽은 책 제목">` : ''}</div>
@@ -269,6 +280,21 @@ function render() {
   renderCoins();
 }
 let planWeek = '';
+function table() {
+  const p = data.plan, wk = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(planWeek, i)), rows = [...new Set(Object.values(p.items).map(i => i.emoji))];
+  const sel = k => k === cur ? 'sel' : '';
+  return `<table><thead><tr><th></th>${wk.map(k => `<th class="${sel(k)}"><button data-day="${k}" aria-label="${k} 보기">${DOW[parse(k).getDay()]}<br>${parse(k).getMonth() + 1}/${parse(k).getDate()}</button></th>`).join('')}</tr></thead><tbody>`
+    + rows.map(e => {
+      const name = Object.values(p.items).find(i => i.emoji === e).text.replace(/\s*\d.*$/, '');
+      const cells = wk.map(k => {
+        const x = (p.days[k] || []).find(x => p.items[x].emoji === e); if (!x) return `<td class="${sel(k)}"></td>`;
+        const i = p.items[x], [, t, go] = i.time.match(/^([^(]*)(?:\((.*)\))?$/) || [0, i.time], len = go || (i.text.match(/\d.*$/) || [''])[0];
+        const ok = data.days[k]?.missions.some(m => m.pk === x && m.done);
+        return `<td class="${ok ? 'ok' : sel(k)}">${ok ? '✔️ ' : ''}${esc(t.trim())}${len ? `<small>${esc(len)}</small>` : ''}</td>`;
+      });
+      return `<tr><th scope="row">${esc(e)} ${esc(name)}</th>${cells.join('')}</tr>`;
+    }).join('') + '</tbody></table>';
+}
 function renderPlan() {
   const p = data.plan;
   if (!p) { $('#plan').innerHTML = ''; return; }
@@ -278,7 +304,7 @@ function renderPlan() {
   for (const k of Object.keys(data.days).sort()) for (const m of data.days[k].missions) if (m.book && !books.includes(m.book)) books.push(m.book);
   $('#plan').innerHTML = `<div class="nav"><button class="white" data-p="-7" aria-label="지난주" ${planWeek <= a ? 'style="visibility:hidden"' : ''}>◀</button>
     <div class="d">🗓️ ${esc(p.title)} ${md(planWeek)}~${md(addDays(planWeek, 6))}</div><button class="white" data-p="7" aria-label="다음 주" ${planWeek >= z ? 'style="visibility:hidden"' : ''}>▶</button></div>`
-    + [0, 1, 2, 3, 4, 5, 6].map(i => addDays(planWeek, i)).filter(k => Object.hasOwn(p.days, k)).map(k => `<div class="pday"><b>${md(k)} (${DOW[parse(k).getDay()]})</b><br>${p.days[k].map(x => `<span>${esc(p.items[x].emoji)} ${esc(p.items[x].time)} ${esc(p.items[x].text)}</span>`).join('')}</div>`).join('')
+    + `<div class="tw">${table()}</div>`
     + (books.length ? `<div class="pday"><b>📚 읽은 책 ${books.length}권</b><br>${books.map(b => `<span>${esc(b)}</span>`).join('')}</div>` : '');
 }
 function renderCoins() {
@@ -342,9 +368,10 @@ $('#addBtn').onclick = addMission;
 $('#newText').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) addMission(); };
 $('#name').value = data.name || '';
 $('#name').onchange = e => { data.name = e.target.value; save(); };
-$('#prev').onclick = () => { cur = addDays(cur, -1); render(); };
-$('#next').onclick = () => { if (cur < todayStr()) { cur = addDays(cur, 1); render(); } };
-$('#goToday').onclick = () => { cur = todayStr(); render(); };
+$('#prev').onclick = () => { const a = planDays()[0]; move(cur === a && a > todayStr() ? todayStr() : addDays(cur, -1)); };
+// 방학 전에는 ▶ 를 누르면 방학 첫날로 바로 간다.
+$('#next').onclick = () => { const a = planDays()[0]; if (cur < lastDay()) move(cur === todayStr() && a > cur ? a : addDays(cur, 1)); };
+$('#goToday').onclick = () => move(todayStr());
 $('#tabW').onclick = () => { statMode = 'week'; renderCoins(); };
 $('#tabM').onclick = () => { statMode = 'month'; renderCoins(); };
 
@@ -386,13 +413,14 @@ $('#lock').onsubmit = async e => {
   try { data.plan = readPlan(await unlock($('#pw').value)); planWeek = ''; ensureDay(todayStr()); save(); $('#lockMsg').textContent = ''; lock(); render(); toast('⛄ 방학 일정이 열렸어요!'); }
   catch { $('#lockMsg').textContent = '암호가 맞지 않아요. 다시 확인해 주세요.'; }
 };
-$('#plan').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) { planWeek = addDays(planWeek, +b.dataset.p); renderPlan(); } });
+$('#plan').addEventListener('click', e => { const day = e.target.closest('[data-day]'); if (day) { const k = day.dataset.day; if (k <= lastDay()) { move(k); $('#dLabel').scrollIntoView({ block: 'center', behavior: 'smooth' }); } return; }
+  const b = e.target.closest('[data-p]'); if (b) { planWeek = addDays(planWeek, +b.dataset.p); renderPlan(); } });
 
 // 앱을 켜 둔 채 날이 바뀌면 오늘로 넘어간다.
 let seen = todayStr();
 document.addEventListener('visibilitychange', () => {
   const t = todayStr(); if (document.hidden || t === seen) return;
-  if (cur === seen) cur = t; seen = t; planWeek = ''; ensureDay(t); save(); render();
+  if (cur === seen || cur < t && cur > seen) cur = t; seen = t; planWeek = ''; ensureDay(t); save(); render();
 });
 
 ensureDay(todayStr()); save();

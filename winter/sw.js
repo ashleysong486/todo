@@ -1,4 +1,4 @@
-const CACHE = "winter-v1";
+const CACHE = "winter-v2";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-180.png"];
 
 self.addEventListener("install", e => {
